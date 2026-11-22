@@ -1,0 +1,6 @@
+---
+import Layout from '../../layouts/Layout.astro';
+import RichContent from '../../components/RichContent.astro';
+import data from '../../content-pages/evento-mindful.json';
+---
+<Layout title={data.title} description={data.description} path="/pages/evento-mindful"><article class="page"><h1>{data.title}</h1><RichContent html={data.html} /></article></Layout>
