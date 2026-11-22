@@ -3,4 +3,4 @@ import Layout from '../../layouts/Layout.astro';
 import RichContent from '../../components/RichContent.astro';
 import data from '../../content-pages/experience-buffet.json';
 ---
-<Layout title={data.title} description={data.description} path="/pages/experience-buffet"><article class="page"><h1>{data.title}</h1><RichContent html={data.html} /></article></Layout>
+<Layout title={data.title} description={data.description} path="/pages/experience-buffet"><article class="page"><h1>{data.title}</h1><RichContent html={data.html} /><!-- TODO: la galleria esterna POWR del sito live non è disponibile come immagini nella pagina HTML; richiede le immagini originali per la migrazione. --></article></Layout>
