@@ -1,0 +1,63 @@
+{
+  "title": "Servizi",
+  "description": "Grazie all’aiuto della Mindful Eating e di una nutrizione più sana, mi sono presa la responsabilità del mio benessere fisico, mentale, emozionale.\nOra sviluppo idee in cucina, anche gluten free.\nOffro servizi di Party direttamente a casa tua in una nuova formula Party Box.",
+  "html": "",
+  "cards": [
+    {
+      "title": "Consulenza Mindful Soffice",
+      "body": "",
+      "image": "DSC_7157.jpg",
+      "label": "Scopri l'offerta",
+      "href": "/pages/contatto",
+      "legacy": true
+    },
+    {
+      "title": "Meal-preap d'inverno",
+      "body": "Meal-preap d'inverno ricette che fanno felici tutti.",
+      "image": "2024-12-11_16.43.53quadrata.jpg",
+      "label": "Scopri",
+      "href": "/pages/contatto",
+      "legacy": true
+    },
+    {
+      "title": "Dispensa Perfetta",
+      "body": "",
+      "image": "photo_2024-11-08_12.04.56.jpg",
+      "label": "Acquista",
+      "href": "/pages/contatto",
+      "legacy": true
+    },
+    {
+      "title": "Consulenza Food Stylist",
+      "body": "",
+      "image": "photo_2024-11-04_13.55.02.jpg",
+      "label": "Scopri",
+      "href": "/pages/food-stylist",
+      "legacy": false
+    },
+    {
+      "title": "Experience Buffet",
+      "body": "Vegetariano",
+      "image": "photo_2024-11-08_12.06.21.jpg",
+      "label": "Scopri",
+      "href": "/pages/experience-buffet",
+      "legacy": false
+    },
+    {
+      "title": "La Challenge",
+      "body": "Nutrire l'Anima",
+      "image": "DSC_7239-2.jpg",
+      "label": "Scopri",
+      "href": "/pages/cucina-e-consapevolezza-la-challenge",
+      "legacy": false
+    },
+    {
+      "title": "Evento Mindful",
+      "body": "",
+      "image": "photo_2025-03-27_10.26.56.png",
+      "label": "Conosciamoci",
+      "href": "/pages/evento-mindful",
+      "legacy": false
+    }
+  ]
+}
