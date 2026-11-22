@@ -1,0 +1,14 @@
+---
+import { Image } from 'astro:assets';
+import { siteImage } from '../assets/site';
+interface Props { html: string }
+const { html } = Astro.props;
+const parts = html.split(/(<img\s+[^>]*src="ASSET:[^"]+"[^>]*\/?\s*>)/g);
+const segments = parts.map(part => {
+  if (!part.startsWith('<img ')) return { html:part };
+  const name=part.match(/src="ASSET:([^"]+)"/)?.[1] ?? '';
+  const alt=part.match(/alt="([^"]*)"/)?.[1] ?? '';
+  return {name,alt};
+});
+---
+<div class="rich">{segments.map(segment => segment.name ? <Image src={siteImage(segment.name)} alt={segment.alt ?? ''} widths={[320,640,960,1280]} sizes="(max-width: 640px) 100vw, 800px" /> : <Fragment set:html={segment.html} />)}</div>

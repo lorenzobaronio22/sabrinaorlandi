@@ -9,11 +9,20 @@
     "dev": "astro dev",
     "build": "astro build",
     "preview": "astro preview",
-    "astro": "astro"
+    "astro": "astro",
+    "deploy": "astro build && wrangler deploy",
+    "types": "wrangler types",
+    "test": "vitest run",
+    "check": "astro check"
   },
   "dependencies": {
     "@astrojs/check": "^0.9.12",
-    "astro": "^7.4.13",
-    "typescript": "^7.0.2"
+    "@astrojs/sitemap": "^3.7.6",
+    "astro": "^7.4.13"
+  },
+  "devDependencies": {
+    "typescript": "^6.0.3",
+    "vitest": "^5.1.1",
+    "wrangler": "^4.166.0"
   }
 }
