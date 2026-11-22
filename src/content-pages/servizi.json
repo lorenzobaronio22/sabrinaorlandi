@@ -8,24 +8,24 @@
       "body": "",
       "image": "DSC_7157.jpg",
       "label": "Scopri l'offerta",
-      "href": "/pages/contatto",
-      "legacy": true
+      "href": "/products/consulenza-mindful-soffice",
+      "legacy": false
     },
     {
       "title": "Meal-preap d'inverno",
       "body": "Meal-preap d'inverno ricette che fanno felici tutti.",
       "image": "2024-12-11_16.43.53quadrata.jpg",
       "label": "Scopri",
-      "href": "/pages/contatto",
-      "legacy": true
+      "href": "/products/meal-prep-inverno",
+      "legacy": false
     },
     {
       "title": "Dispensa Perfetta",
       "body": "",
       "image": "photo_2024-11-08_12.04.56.jpg",
       "label": "Acquista",
-      "href": "/pages/contatto",
-      "legacy": true
+      "href": "/products/dispensa-perfetta",
+      "legacy": false
     },
     {
       "title": "Consulenza Food Stylist",
