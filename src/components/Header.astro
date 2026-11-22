@@ -3,23 +3,34 @@ import { Image } from 'astro:assets';
 import { siteImage } from '../assets/site';
 const portfolio = 'https://www.canva.com/design/DAGJB74E4aw/lNcv020OuSDzJiQ5Fk1PDQ/view?utm_content=DAGJB74E4aw&utm_campaign=designshare&utm_medium=link&utm_source=editor';
 ---
-<header>
+<header class="site-header">
   <div class="head">
     <a class="brand" href="/" aria-label="Sabrina Orlandi — pagina iniziale"><Image src={siteImage('logo-zucca_ad9343bf-0fd3-4a3e-b241-750fb201dbc3.png')} alt="Sabrina Orlandi, logo con zucca" width={160} /></a>
-    <nav aria-label="Navigazione principale">
+    <button class="menu-toggle" type="button" aria-expanded="false" aria-controls="site-nav">Menu</button>
+    <nav id="site-nav" aria-label="Navigazione principale">
       <ul>
-        <li><a href="/">HOME</a></li>
-        <li><details><summary>SCOPRI</summary><ul class="submenu"><li><a href="/pages/experience-buffet">Experience Buffet</a></li><li><a href="/pages/i-miei-buffet">I miei Buffet</a></li><li><a href="/pages/cose-la-mindful-eating-1">Cos'è la Mindful Eating</a></li><li><a href="/pages/educatrice-di-mindul-eating-2">Educatrice di Mindful Eating</a></li></ul></details></li>
-        <li><a href="/pages/servizi">SERVIZI</a></li>
-        <li><a href={portfolio} target="_blank" rel="noopener noreferrer">PORTFOLIO</a></li>
-        <li><a href="/pages/mission-storia">CHI SONO</a></li>
-        <li><a href="/pages/contatto">CONTATTI</a></li>
-        <li><a href="/pages/newsletter">NEWSLETTER</a></li>
-        <li><a href="/pages/cucina-e-consapevolezza-la-challenge">LA CHALLENGE</a></li>
+        <li><a href="/">Home</a></li>
+        <li><details><summary>Scopri</summary><ul class="submenu"><li><a href="/pages/experience-buffet">Experience Buffet</a></li><li><a href="/pages/i-miei-buffet">I miei Buffet</a></li><li><a href="/pages/cose-la-mindful-eating-1">Cos'è la Mindful Eating</a></li><li><a href="/pages/educatrice-di-mindul-eating-2">Educatrice di Mindful Eating</a></li></ul></details></li>
+        <li><a href="/pages/servizi">Servizi</a></li>
+        <li><a href={portfolio} target="_blank" rel="noopener noreferrer">Portfolio</a></li>
+        <li><a href="/pages/mission-storia">Chi sono</a></li>
+        <li><a href="/pages/contatto">Contatti</a></li>
+        <li><a href="/pages/newsletter">Newsletter</a></li>
+        <li><a href="/pages/cucina-e-consapevolezza-la-challenge">La challenge</a></li>
       </ul>
     </nav>
   </div>
 </header>
+<script>
+  const header = document.querySelector<HTMLElement>('.site-header')!;
+  const toggle = header.querySelector<HTMLButtonElement>('.menu-toggle')!;
+  const setOpen = (open: boolean) => { toggle.setAttribute('aria-expanded', String(open)); header.classList.toggle('open', open); };
+  header.classList.add('js');
+  toggle.addEventListener('click', () => setOpen(toggle.getAttribute('aria-expanded') !== 'true'));
+  document.addEventListener('keydown', (event) => { if (event.key === 'Escape' && header.classList.contains('open')) { setOpen(false); toggle.focus(); } });
+</script>
 <style>
-  header{background:#fff;border-bottom:1px solid #e4e8e0;position:relative;z-index:5}.head{max-width:1400px;padding:1rem 2rem;margin:auto;display:flex;align-items:center;gap:2.5rem}.brand{flex:none}.brand img{width:120px;height:auto}nav{flex:1}ul{padding:0;margin:0;list-style:none}nav>ul{display:flex;align-items:center;justify-content:space-between;gap:.7rem}a,summary{font:600 .75rem/1.6 var(--font-sans);letter-spacing:.04em;text-decoration:none;color:inherit;cursor:pointer}a:hover,summary:hover{color:#648f61}details{position:relative}summary{list-style:none}summary::-webkit-details-marker{display:none}summary:after{content:'⌄';padding-left:.4rem}.submenu{position:absolute;top:100%;left:-1rem;background:#fff;box-shadow:0 12px 25px #23352323;padding:1rem;min-width:230px;display:grid;gap:.8rem}.submenu a{letter-spacing:0;font-size:.84rem}a:focus-visible,summary:focus-visible{outline:3px solid #648f61;outline-offset:4px}@media(max-width:950px){.head{display:block;text-align:center;padding:.7rem 1rem}.brand img{width:90px}nav>ul{justify-content:center;flex-wrap:wrap;gap:.6rem 1rem}.submenu{left:0;text-align:left}}@media(max-width:540px){nav>ul a,nav>ul summary{font-size:.68rem}.submenu{min-width:200px}}
+  header{background:#fff;border-bottom:1px solid #e4e8e0;position:relative;z-index:5}.head{max-width:1200px;padding:1rem 1.5rem;margin:auto;display:flex;align-items:center;justify-content:space-between;gap:2rem}.brand{flex:none}.brand img{width:110px;height:auto;display:block}ul{padding:0;margin:0;list-style:none}nav>ul{display:flex;align-items:center;flex-wrap:wrap;justify-content:flex-end;gap:.5rem 1.6rem}a,summary{font:600 .9rem/1.6 var(--font-sans);text-decoration:none;color:inherit;cursor:pointer}a:hover,summary:hover{color:#648f61}details{position:relative}summary{list-style:none}summary::-webkit-details-marker{display:none}summary:after{content:'⌄';padding-left:.35rem}.submenu{position:absolute;top:calc(100% + .5rem);left:-1rem;background:#fff;box-shadow:0 12px 25px #23352323;padding:1rem;min-width:240px;display:grid;gap:.8rem}.submenu a{font-weight:400}a:focus-visible,summary:focus-visible,.menu-toggle:focus-visible{outline:3px solid #648f61;outline-offset:4px}.menu-toggle{display:none;font:600 .9rem var(--font-sans);color:#314528;background:none;border:1px solid #9cae9a;padding:.55rem 1rem;cursor:pointer}.menu-toggle:after{content:'';display:inline-block;width:.45rem;height:.45rem;margin-left:.6rem;border:solid currentColor;border-width:0 2px 2px 0;transform:translateY(-.15rem) rotate(45deg);transition:transform .2s}.open .menu-toggle:after{transform:translateY(.05rem) rotate(-135deg)}
+  @media(max-width:1000px){.head{flex-wrap:wrap;padding:.75rem 1.25rem}.brand img{width:84px}.js .menu-toggle{display:inline-block}nav{flex-basis:100%}.js nav{display:none}.js.open nav{display:block}nav>ul{flex-direction:column;align-items:stretch;gap:0;border-top:1px solid #e4e8e0;margin-top:.25rem}nav>ul>li{border-bottom:1px solid #e4e8e0}nav>ul>li:last-child{border-bottom:0}nav>ul>li>a,summary{display:block;padding:.8rem 0}.submenu{position:static;box-shadow:none;padding:0 0 1rem 1rem;min-width:0}}
+  @media(prefers-reduced-motion:reduce){.menu-toggle:after{transition:none}}
 </style>

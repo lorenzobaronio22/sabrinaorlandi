@@ -7,7 +7,7 @@ const { id = 'challenge' } = Astro.props;
   <label>Cognome <input type="text" name="surname" autocomplete="family-name" required maxlength="100" placeholder="Cognome" /></label>
   <div class="trap" aria-hidden="true"><label>Lascia vuoto questo campo <input type="text" name="website" tabindex="-1" autocomplete="off" /></label></div>
   <p>Puoi disiscriverti in ogni momento nella sezione dedicata in ogni newsletter.</p>
-  <button class="cta" type="submit">PARTECIPO ALLA CHALLENGE</button><p class="response" role="status" aria-live="polite"></p>
+  <button class="cta" type="submit">Partecipo alla challenge</button><p class="response" role="status" aria-live="polite"></p>
 </form>
 <script src="../scripts/forms.ts"></script>
-<style>form{max-width:580px;margin:3rem auto;background:#f6f8f3;padding:clamp(1.5rem,5vw,3rem);font:1rem/1.7 var(--font-sans)}label{display:block;margin:1rem 0}input{width:100%;padding:.7rem;border:1px solid #9cae9a;background:white}.response{min-height:1.5em}.trap{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}button[disabled]{opacity:.65;cursor:wait}</style>
+<style>form{max-width:580px;margin:3rem auto;text-align:left;background:#f6f8f3;padding:clamp(1.5rem,5vw,3rem);font:1rem/1.7 var(--font-sans)}label{display:block;margin:1rem 0}input{width:100%;padding:.7rem;border:1px solid #9cae9a;background:white}.response{min-height:1.5em;margin:.75rem 0 0}.trap{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}button[disabled]{opacity:.65;cursor:wait}</style>

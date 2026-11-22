@@ -2,7 +2,11 @@
 import { Image } from 'astro:assets';
 import { siteImage } from '../assets/site';
 interface Props { html: string }
-const { html } = Astro.props;
+const { html: source } = Astro.props;
+// Imported CMS markup: drop empty spacer blocks and unwrap image-only divs so they don't float beside nothing.
+const html = source
+  .replace(/<(p|div)>(?:\s|&nbsp;|\u00a0|<br\s*\/?>|<(strong|b|span)>\s*<\/\2>)*<\/\1>/g, '')
+  .replace(/<(div|h[1-6])>\s*(?:<strong>)?\s*(<img\s+[^>]*src="ASSET:[^"]+"[^>]*\/?>)\s*(?:<\/strong>)?\s*(?:<br\s*\/?>)?\s*<\/\1>/g, '$2');
 const parts = html.split(/(<img\s+[^>]*src="ASSET:[^"]+"[^>]*\/?\s*>)/g);
 const segments = parts.map(part => {
   if (!part.startsWith('<img ')) return { html:part };
