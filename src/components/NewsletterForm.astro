@@ -1,0 +1,21 @@
+---
+const { id = 'newsletter' } = Astro.props;
+---
+<form id={id} action="/api/newsletter" method="post" data-enhance>
+  <h3>Newsletter di Sabrina Orlandi</h3>
+  <label>Email <input type="email" name="email" autocomplete="email" required placeholder="Inserisci la tua migliore email" /></label>
+  <label>Nome <input type="text" name="name" autocomplete="given-name" required maxlength="100" /></label>
+  <label>Cognome <input type="text" name="surname" autocomplete="family-name" required maxlength="100" /></label>
+  <fieldset><legend>Che cosa ti interessa?</legend>
+    <label><input type="checkbox" name="interest" value="Mindful Eating" /> Mindful Eating</label>
+    <label><input type="checkbox" name="interest" value="Experience Buffet" /> Experience Buffet</label>
+    <label><input type="checkbox" name="interest" value="Food Stylist" /> Food Stylist</label>
+    <label><input type="checkbox" name="interest" value="Cucina Naturale" /> Cucina Naturale</label>
+  </fieldset>
+  <label class="consent"><input type="checkbox" name="consent" value="true" required /> Acconsento al trattamento dei miei dati per ricevere la newsletter. Ho letto l’<a href="/policies/privacy-policy">informativa sulla privacy</a>.</label>
+  <div class="trap" aria-hidden="true"><label>Lascia vuoto questo campo <input type="text" name="website" tabindex="-1" autocomplete="off" /></label></div>
+  <p>Puoi disiscriverti in ogni momento nella sezione dedicata in ogni newsletter.</p>
+  <button class="cta" type="submit">Iscriviti qui!</button><p class="response" role="status" aria-live="polite"></p>
+</form>
+<script src="../scripts/forms.ts"></script>
+<style>form{max-width:580px;margin:3rem auto;background:#f6f8f3;padding:clamp(1.5rem,5vw,3rem);font:1rem/1.7 'Open Sans',Arial,sans-serif}h3{font:1.4rem Georgia,serif;color:#314528}label{display:block;margin:1rem 0}input:not([type=checkbox]){width:100%;padding:.7rem;border:1px solid #9cae9a;background:white}fieldset{border:0;padding:0;margin:1.6rem 0}fieldset label{margin:.4rem 0}.consent{font-size:.84rem}.response{min-height:1.5em}.trap{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}button[disabled]{opacity:.65;cursor:wait}</style>

@@ -1,0 +1,7 @@
+---
+import Layout from '../../layouts/Layout.astro';
+import RichContent from '../../components/RichContent.astro';
+import NewsletterForm from '../../components/NewsletterForm.astro';
+import data from '../../content-pages/newsletter.json';
+---
+<Layout title={data.title} description={data.description} path="/pages/newsletter"><article class="page"><h1>{data.title}</h1><RichContent html={data.html} /><NewsletterForm /></article></Layout>
