@@ -5,9 +5,11 @@ for (const form of document.querySelectorAll<HTMLFormElement>('form[data-enhance
     const button = form.querySelector<HTMLButtonElement>('button[type="submit"]')!;
     const status = form.querySelector<HTMLElement>('.response')!;
     const data = new FormData(form);
-    const body = Object.fromEntries(data.entries());
+    const body: Record<string, string | string[]> = Object.fromEntries(
+      [...data.entries()].map(([key, value]) => [key, String(value)]),
+    );
     if (form.action.endsWith('/api/newsletter')) {
-      body.interest = data.getAll('interest').map(String) as unknown as FormDataEntryValue;
+      body.interest = data.getAll('interest').map(String);
     }
     button.disabled = true;
     status.textContent = 'Invio in corso…';

@@ -16,7 +16,9 @@ export default {
     if (path!=='/api/newsletter' && path!=='/api/challenge') return result('Pagina non trovata.',404,false);
     if (request.method!=='POST') return new Response(JSON.stringify({message:'Metodo non consentito.'}),{status:405,headers:{...headers,Allow:'POST'}});
     const html=request.headers.get('Content-Type')?.split(';')[0].trim()==='application/x-www-form-urlencoded';
-    if (request.headers.get('Origin')!==env.SITE_ORIGIN) return result('Richiesta non consentita.',403,html);
+    // Browser POSTs include Origin; HTML forms from clients that omit it can still be checked via Referer.
+    const origin=request.headers.get('Origin') ?? (html ? (()=>{try{return new URL(request.headers.get('Referer') ?? '').origin;}catch{return null;}})() : null);
+    if (origin!==env.SITE_ORIGIN) return result('Richiesta non consentita.',403,html);
     const contentType=request.headers.get('Content-Type')?.split(';')[0].trim();
     if (contentType!=='application/json' && !html) return result('Dati non validi. Controlla i campi e riprova.',400,false);
     if (Number(request.headers.get('Content-Length'))>8192) return result('Dati non validi. Controlla i campi e riprova.',400,html);
