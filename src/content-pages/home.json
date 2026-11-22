@@ -1,0 +1,60 @@
+{
+  "slides": [
+    "DSC_7143.jpg",
+    "IMAGE_2025-04-15_18_18_46.jpg",
+    "IMAGE_2025-04-15_18_18_49.jpg"
+  ],
+  "title": "Sabrina Orlandi",
+  "description": "Grazie all’aiuto della Mindful Eating e di una nutrizione più sana, mi sono presa la responsabilità del mio benessere fisico, mentale, emozionale. Ora sviluppo idee in cucina, anche gluten free. Offro servizi di Party direttamente a casa tua in una nuova formula Party Box.",
+  "intro": "I miei servizi",
+  "introduction": "Metto al centro il tuo Benessere attraverso un concetto nuovo di Alimentazione Consapevole in cui il Cibo è Gioia, Gusto e Nutrimento per il Corpo e per la Mente.",
+  "cards": [
+    {
+      "title": "A TAVOLA CON GUSTO",
+      "body": "Lasciati ispirare Lasciati stupire Lasciati emozionare Scegli il tuo Experience Buffet più adatto alla tua occasione.",
+      "image": "sabrina_orlandi_vivamentefood_midful_eating_party_box_cene_pranzi_buffet_modena_evento_asporto_casa_tua.jpg",
+      "label": "Experience Buffet",
+      "href": "/pages/experience-buffet",
+      "legacy": false
+    },
+    {
+      "title": "A TAVOLA CON CONSAPEVOLEZZA",
+      "body": "Partire dal cibo per l’equilibrio di Corpo, Mente ed Emozioni.",
+      "image": "sabrina_orlandi_vivamentefood_midful_eating_party_box_cene_pranzi_buffet_modena_solo_sola_soli_mangiare_fame_emozioni_nervosa.jpg",
+      "label": "Consulenze personalizzate",
+      "href": "/pages/contatto",
+      "legacy": true
+    },
+    {
+      "title": "LA DISPENSA PERFETTA",
+      "body": "Prepariamo insieme tutti i pasti della settimana in sole 3 ore e organizziamo la tua dispensa con i cibi che ti fanno stare bene.",
+      "image": "81pI1U1SWeL._AC_UF1000_1000_QL80_a4d2c8fd-0a14-4ed5-b3cc-508760b6bc7e.png",
+      "label": "La dispensa perfetta",
+      "href": "https://vivamentefood.com/products/dispensa-perfetta",
+      "legacy": false
+    }
+  ],
+  "testimonials": [
+    {
+      "name": "Serena",
+      "quote": "Ho avuto modo di collaborare con Sabrina. La sua creatività e preparazione sull'alimentazione naturale è veramente un'occasione da provare come idee di catering e consulenze",
+      "image": "DSC_3300_1.jpg"
+    },
+    {
+      "name": "Monica",
+      "quote": "Conosco Sabrina da tanto tempo mi ha organizzato il buffet per il mio compleanno in giardino di casa, non mancava nulla. Evento ha rispecchiato quello che avevo chiesto, una tavola che richiamava la natura dei piatti, drink di frutta e fiori, tutto apparecchiato in chiave vintage. Entusiasta!",
+      "image": "DSC_3300_1.jpg"
+    },
+    {
+      "name": "Monica V.",
+      "quote": "Incontrare Sabrina nel suo mondo è un privilegio che auguro a tutti di sperimentare e di godersi appieno. Affidai a lei un buffet post meeting nel mio Studio. Arrivò sorridente con le sue borse e i suoi stupendi contenitori. Mi ritrovai in un contesto elegante fatto di cibo meraviglioso preparato con cura e amore. Lasciò tutti noi senza parole un come quando da bambini guardavamo la vetrina del negozio di giocattoli. Proprio quella sensazione. Tutto era perfetto autentico e buonissimo.  C’era la sua anima li su quella tavola incantata. Quella di Sabrina.",
+      "image": "DSC_6969.jpg"
+    },
+    {
+      "name": "Elena",
+      "quote": "Io che cerco sempre il conforto nel cibo , grazie a questo corso con sabrina mi ha fatto scoprire tanti segnali che il corpo mi manda come campanellini di allarme , la svolta positiva e’ stata capire  che si possono cambiare abitudini alimentari in base alle proprie esigenze.  abbiamo cucinato piatti con  verdure che nemmeno sapevo esistenza . ora posso iniziare anche io il mio percorso di consapevolezza del cibo",
+      "image": "DSC_6969.jpg"
+    }
+  ],
+  "html": ""
+}
