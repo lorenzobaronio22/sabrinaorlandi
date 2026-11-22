@@ -1,0 +1,8 @@
+---
+import { Image } from 'astro:assets';
+import { siteImage } from '../assets/site';
+interface Props { title: string; image: string; alt: string }
+const { title, image, alt } = Astro.props;
+---
+<div class="product"><Image src={siteImage(image)} alt={alt} widths={[320,640,960]} sizes="(max-width: 800px) 100vw, 40vw" /><div class="product-copy"><h1>{title}</h1><slot /></div></div>
+<style>.product{max-width:1200px;margin:auto;padding:3rem 1.5rem 5rem;display:grid;grid-template-columns:minmax(0,2fr) minmax(0,3fr);gap:clamp(2rem,5vw,5rem);align-items:start}.product>img{width:100%;height:auto;position:sticky;top:2rem}.product-copy{line-height:1.85;overflow-wrap:anywhere}.product-copy h1{font-size:clamp(2rem,4vw,3rem);font-weight:400;line-height:1.3;margin:0 0 2rem}.product-copy :global(p){margin:0 0 1.2rem}.product-copy :global(h2){font-size:1.8rem;line-height:1.4;margin:2.5rem 0 1rem}.product-copy :global(h3){font-size:1.3rem;line-height:1.4}.product-copy :global(ul){padding-left:1.5rem}.product-copy :global(li){margin-bottom:.6rem}.product-copy :global(img){display:block;max-width:100%;height:auto;margin:2rem auto}.product-copy :global(.contact-note){margin-top:3rem;padding:1.6rem;background:#f6f8f3;border-left:4px solid #648f61}.product-copy :global(a){overflow-wrap:anywhere}@media(max-width:800px){.product{grid-template-columns:1fr}.product>img{position:static;max-height:650px;object-fit:contain}}</style>
