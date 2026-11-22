@@ -6,10 +6,57 @@ import NewsletterForm from '../components/NewsletterForm.astro';
 import home from '../content-pages/home.json';
 ---
 <Layout title={home.title} description={home.description} path="/">
-  <section class="hero" aria-label="Fotografie di Sabrina Orlandi"><div class="frames">{home.slides.map((image,index) => <div id={`slide-${index+1}`} class="frame"><Image src={siteImage(image)} alt={`Fotografia di Sabrina Orlandi, immagine ${index+1} della presentazione`} widths={[640,1200,1800]} sizes="100vw" loading={index===0?'eager':'lazy'} /></div>)}</div><nav aria-label="Fotografie della presentazione">{home.slides.map((_,index) => <a href={`#slide-${index+1}`} aria-label={`Vai alla fotografia ${index+1}`}>{index+1}</a>)}</nav></section>
-  <section class="welcome"><h1>I miei servizi</h1><p>{home.introduction}</p></section>
-  <section class="services"><div class="cards">{home.cards.map(card => <article class="card"><Image src={siteImage(card.image)} alt={card.title} widths={[320,640,960]} sizes="(max-width: 700px) 100vw, 33vw" /><div class="card-body"><h2>{card.title}</h2><p>{card.body.replace(card.title,'').trim()}</p><a class="cta" href={card.href} target={card.href.startsWith('https://') ? '_blank' : undefined} rel={card.href.startsWith('https://') ? 'noopener noreferrer' : undefined}>{card.label}</a></div></article>)}</div></section>
-  <section class="news" aria-labelledby="news-title"><div class="news-intro"><h2 id="news-title">Pensieri soffici da assaporare</h2><p>La mia newsletter: cibo per il corpo e cibo per la mente. Consigli pratici, eventi di benessere e trucchi da food organizer per assaporare ogni boccone con una nuova consapevolezza.</p><Image src={siteImage('photo_2025-03-27_10.26.31.jpg')} alt="Sabrina Orlandi, Mindful Eating Coach e Food Stylist" widths={[480,800,1200]} sizes="(max-width: 900px) 100vw, 560px" /></div><NewsletterForm id="newsletter-home" /></section>
-  <section class="testimonials"><h2>Dicono di me</h2><div class="quotes">{home.testimonials.map(item => <blockquote><p>{item.quote}</p><cite>{item.name}</cite></blockquote>)}</div></section>
+  <section class="hero" aria-labelledby="home-title">
+    <div class="hero-copy">
+      <h1 id="home-title">Sabrina Orlandi</h1>
+      <p class="hero-line">Cibo per il corpo e cibo per la mente.</p>
+      <p>Creo esperienze a tavola e percorsi di Mindful Eating per riscoprire il piacere di nutrirsi con consapevolezza.</p>
+      <a class="cta" href="#servizi">Scopri i miei servizi</a>
+    </div>
+    <div class="gallery" aria-label="Fotografie di Sabrina Orlandi">
+      <div class="frames">
+        {home.slides.map((image, index) => <div id={`slide-${index + 1}`} class="frame"><Image src={siteImage(image)} alt={`Fotografia ${index + 1} di Sabrina Orlandi`} widths={[640, 1200, 1800]} sizes="(max-width: 800px) 100vw, 60vw" loading={index === 0 ? 'eager' : 'lazy'} /></div>)}
+      </div>
+      <nav aria-label="Fotografie della presentazione">{home.slides.map((_, index) => <a href={`#slide-${index + 1}`} aria-label={`Vai alla fotografia ${index + 1}`}>{index + 1}</a>)}</nav>
+    </div>
+  </section>
+  <section id="servizi" class="services" aria-labelledby="services-title">
+    <div class="section-intro"><h2 id="services-title">I miei servizi</h2><p>{home.introduction}</p></div>
+    <div class="cards">{home.cards.map(card => <article class="card"><Image src={siteImage(card.image)} alt={card.title} widths={[320, 640, 960]} sizes="(max-width: 550px) 100vw, (max-width: 800px) 50vw, 33vw" /><div class="card-body"><h3>{card.title}</h3><p>{card.body}</p><a class="cta" href={card.href} target={card.href.startsWith('https://') ? '_blank' : undefined} rel={card.href.startsWith('https://') ? 'noopener noreferrer' : undefined}>{card.label}</a></div></article>)}</div>
+  </section>
+  <section class="news" aria-labelledby="news-title"><div class="news-intro"><h2 id="news-title">Pensieri soffici da assaporare</h2><p>La mia newsletter: consigli pratici, eventi di benessere e idee per vivere il cibo con più consapevolezza.</p><Image src={siteImage('photo_2025-03-27_10.26.31.jpg')} alt="Sabrina Orlandi, Mindful Eating Coach e Food Stylist" widths={[480, 800, 1200]} sizes="(max-width: 900px) 100vw, 560px" /></div><NewsletterForm id="newsletter-home" /></section>
+  <section class="testimonials" aria-labelledby="testimonials-title"><h2 id="testimonials-title">Dicono di me</h2><div class="quotes">{home.testimonials.map(item => <blockquote><p>{item.quote}</p><cite>{item.name}</cite></blockquote>)}</div></section>
 </Layout>
-<style>.hero{position:relative}.frames{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;scroll-behavior:smooth}.frame{min-width:100%;height:min(70vw,680px);scroll-snap-align:start}.frame img{width:100%;height:100%;object-fit:cover}.hero nav{position:absolute;bottom:1.5rem;left:50%;transform:translateX(-50%);display:flex;gap:.7rem}.hero nav a{background:#fff;color:var(--forest);border-radius:50%;width:2rem;height:2rem;display:grid;place-items:center;font:600 .8rem var(--font-sans);text-decoration:none}.welcome{max-width:750px;margin:5rem auto;text-align:center;padding:0 1.5rem}.welcome h1,.news h2,.testimonials h2{font-size:clamp(2rem,4vw,3rem);font-weight:400;line-height:1.25;margin:0 0 1.5rem}.welcome p{line-height:1.85}.services{max-width:1200px;margin:auto;padding:0 1.5rem 6rem}.news{max-width:1200px;margin:auto;padding:0 1.5rem 6rem;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(2rem,6vw,5rem);align-items:start}.news-intro p{line-height:1.85;margin:0 0 2rem;max-width:34em}.news-intro img{width:100%;height:auto}.news :global(form){margin:0;max-width:none}.testimonials{background:var(--mist);padding:5rem 1.5rem 3rem;text-align:center}.quotes{max-width:1050px;margin:3rem auto 0;columns:2;column-gap:3rem;text-align:left}blockquote{margin:0 0 3rem;break-inside:avoid;padding-left:1.5rem;border-left:2px solid var(--green)}blockquote p{line-height:1.75;margin:0 0 1rem}cite{font:600 .9rem var(--font-sans);font-style:normal;color:var(--forest)}@media(max-width:900px){.news{grid-template-columns:1fr}}@media(max-width:700px){.quotes{columns:1}.frame{height:65vw;min-height:300px}}@media(prefers-reduced-motion:reduce){.frames{scroll-behavior:auto}}</style>
+<style>
+  .hero{max-width:1440px;margin:auto;display:grid;grid-template-columns:minmax(320px,2fr) minmax(0,3fr);align-items:center;gap:clamp(2rem,5vw,5rem);padding:clamp(2rem,5vw,4.5rem) 1.5rem}
+  .hero-copy{max-width:34rem;padding-left:clamp(0rem,4vw,3rem)}
+  .hero h1{font-size:clamp(2.5rem,5vw,4.5rem);font-weight:400;line-height:1.1;margin:0 0 1rem;color:var(--forest)}
+  .hero-line{font-size:clamp(1.35rem,2.4vw,2rem);line-height:1.35;margin:0 0 1.5rem}
+  .hero-copy>p:not(.hero-line){line-height:1.8;max-width:32em;margin:0 0 2rem}
+  .gallery{min-width:0;position:relative}
+  .frames{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;scroll-behavior:smooth;scrollbar-width:none}
+  .frames::-webkit-scrollbar{display:none}
+  .frame{flex:0 0 100%;aspect-ratio:1.35;scroll-snap-align:start;overflow:hidden}
+  .frame img{width:100%;height:100%;object-fit:cover}
+  .gallery nav{position:absolute;bottom:1rem;right:1rem;display:flex;gap:.4rem}
+  .gallery nav a{background:var(--paper);color:var(--forest);width:2.25rem;height:2.25rem;display:grid;place-items:center;font:600 .85rem var(--font-sans);text-decoration:none}
+  .gallery nav a:hover{background:var(--mist)}
+  .services{max-width:1200px;margin:auto;padding:clamp(3rem,6vw,5rem) 1.5rem 6rem;scroll-margin-top:1rem}
+  .section-intro{max-width:720px;margin:0 auto 3rem;text-align:center}
+  .section-intro p{line-height:1.85;margin:0}
+  .services h2,.news h2,.testimonials h2{font-size:clamp(2rem,4vw,3rem);font-weight:400;line-height:1.25;margin:0 0 1.5rem}
+  .card h3{font-size:1.35rem;font-weight:400;line-height:1.4;margin:0 0 .6rem}
+  .news{max-width:1200px;margin:auto;padding:0 1.5rem 6rem;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(2rem,6vw,5rem);align-items:start}
+  .news-intro p{line-height:1.85;margin:0 0 2rem;max-width:34em}
+  .news-intro img{display:block;width:100%;height:auto}
+  .news :global(form){margin:0;max-width:none}
+  .testimonials{background:var(--mist);padding:5rem 1.5rem;text-align:center}
+  .quotes{max-width:1050px;margin:3rem auto 0;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:2.5rem 3rem;text-align:left}
+  blockquote{margin:0;padding-left:1.5rem;border-left:2px solid var(--green)}
+  blockquote p{line-height:1.75;margin:0 0 1rem;max-width:60ch}
+  cite{font:600 .9rem var(--font-sans);font-style:normal;color:var(--forest)}
+  @media(max-width:900px){.news{grid-template-columns:1fr}.news-intro img{max-width:560px}}
+  @media(max-width:800px){.hero{grid-template-columns:1fr;gap:2rem}.hero-copy{padding-left:0}.frame{aspect-ratio:1.6}}
+  @media(max-width:700px){.quotes{grid-template-columns:1fr}.frame{aspect-ratio:1.25}}
+  @media(prefers-reduced-motion:reduce){.frames{scroll-behavior:auto}}
+</style>
