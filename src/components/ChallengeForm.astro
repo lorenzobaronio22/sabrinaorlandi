@@ -1,0 +1,13 @@
+---
+const { id = 'challenge' } = Astro.props;
+---
+<form id={id} action="/api/challenge" method="post" data-enhance>
+  <label>Email <input type="email" name="email" autocomplete="email" required placeholder="Inserisci la tua migliore email" /></label>
+  <label>Nome <input type="text" name="name" autocomplete="given-name" required maxlength="100" placeholder="Nome" /></label>
+  <label>Cognome <input type="text" name="surname" autocomplete="family-name" required maxlength="100" placeholder="Cognome" /></label>
+  <div class="trap" aria-hidden="true"><label>Lascia vuoto questo campo <input type="text" name="website" tabindex="-1" autocomplete="off" /></label></div>
+  <p>Puoi disiscriverti in ogni momento nella sezione dedicata in ogni newsletter.</p>
+  <button class="cta" type="submit">PARTECIPO ALLA CHALLENGE</button><p class="response" role="status" aria-live="polite"></p>
+</form>
+<script src="../scripts/forms.ts"></script>
+<style>form{max-width:580px;margin:3rem auto;background:#f6f8f3;padding:clamp(1.5rem,5vw,3rem);font:1rem/1.7 'Open Sans',Arial,sans-serif}label{display:block;margin:1rem 0}input{width:100%;padding:.7rem;border:1px solid #9cae9a;background:white}.response{min-height:1.5em}.trap{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}button[disabled]{opacity:.65;cursor:wait}</style>

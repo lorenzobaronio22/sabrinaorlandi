@@ -1,0 +1,10 @@
+---
+import Layout from '../../layouts/Layout.astro';
+import RichContent from '../../components/RichContent.astro';
+import ChallengeForm from '../../components/ChallengeForm.astro';
+import data from '../../content-pages/cucina-e-consapevolezza-la-challenge.json';
+const splitAt = data.html.indexOf('<p>Indubbiamente');
+const introduction = data.html.slice(0, splitAt);
+const remainder = data.html.slice(splitAt);
+---
+<Layout title={data.title} description={data.description} path="/pages/cucina-e-consapevolezza-la-challenge"><article class="page"><h1>{data.title}</h1><RichContent html={introduction} /><ChallengeForm id="challenge-top" /><RichContent html={remainder} /><ChallengeForm id="challenge-bottom" /></article></Layout>
