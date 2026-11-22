@@ -1,0 +1,14 @@
+# Pubblicazione su Cloudflare Workers
+
+Il sito è statico (`astro build`); l'unico Worker gestisce `/api/newsletter` e `/api/challenge`. Non è necessario installare l'adapter Astro Cloudflare.
+
+1. Sostituisci in `wrangler.jsonc` gli ID segnaposto dei gruppi MailerLite: newsletter, challenge e ciascuno dei quattro interessi. Nel pannello MailerLite verifica la chiave del campo personalizzato **provenienza_contatto** con `GET https://connect.mailerlite.com/api/fields` e sostituisci `MAILERLITE_INTEREST_FIELD_KEY` con la chiave effettiva. Il campo deve essere di tipo testo: gli interessi selezionati vengono salvati come elenco separato da virgole e associati anche ai rispettivi gruppi. I nomi dei gruppi e il campo sono configurazioni, non segreti.
+2. Copia `.env.example` in `.env`, inserisci `CLOUDFLARE_API_TOKEN` e `CLOUDFLARE_ACCOUNT_ID` e caricali nella sessione shell (`set -a; source .env; set +a`). Non inserire le credenziali nel repository.
+3. Imposta la chiave API MailerLite come secret del Worker: `npx wrangler secret put MAILERLITE_API_KEY`. Se il Worker non è stato ancora pubblicato, Wrangler può creare una prima versione senza il sito; poi esegui il passo successivo.
+4. Esegui `npm run deploy` per compilare le pagine e caricare Worker e asset statici.
+5. Quando il dominio `sabrinaorlandi.it` è presente nella tua zona Cloudflare, decommenta la voce `routes` in `wrangler.jsonc`, mantenendo `custom_domain: true`, ed esegui `npm run deploy` di nuovo. Configura DNS e certificato sul dominio nel pannello Cloudflare. Controlla anche l'eventuale sottodominio `www` e il redirect canonico verso `https://sabrinaorlandi.it`.
+6. Verifica in produzione tutte le pagine, `robots.txt` e `sitemap-index.xml`. Invia la newsletter da `/` e `/pages/newsletter`, selezionando più interessi, poi invia entrambi i moduli su `/pages/cucina-e-consapevolezza-la-challenge`. Verifica l'iscrizione e l'appartenenza ai gruppi in MailerLite; verifica messaggi di successo/errore e il rifiuto dell'invio senza consenso.
+
+Per provare localmente Worker e sito insieme: copia `.dev.vars.example` in `.dev.vars` e inserisci la chiave API locale (file ignorato da Git); compila con `npm run build`, quindi avvia `npx wrangler dev`. Il server statico di `astro dev` non esegue le API del Worker. L'Origin verificato in produzione è `https://sabrinaorlandi.it`: per provare **le chiamate ai moduli** da `localhost`, sostituisci temporaneamente `SITE_ORIGIN` nel tuo `wrangler.jsonc` locale con l'origine mostrata da Wrangler, senza pubblicare tale modifica. Non chiamare l'API reale nei test: `npm test` usa fetch simulato. `npm run check` verifica i tipi.
+
+La privacy policy è riprodotta dal sito Shopify: **è necessaria una revisione legale prima del lancio**. Il modulo Challenge riprende una promozione datata («Dal 15 Settembre al 21 Settembre»): confermare la validità delle date e della relativa automazione MailerLite prima della pubblicazione.

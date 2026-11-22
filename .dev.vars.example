@@ -1,0 +1,2 @@
+# Copy to .dev.vars for local Wrangler development; never commit the real key.
+MAILERLITE_API_KEY=REPLACE_WITH_MAILERLITE_API_KEY

@@ -1,0 +1,22 @@
+{
+  "name": "sabrinaorlandi",
+  "main": "worker/index.ts",
+  "compatibility_date": "2026-11-22",
+  "assets": {
+    "directory": "./dist",
+    "run_worker_first": ["/api/*"]
+  },
+  "observability": { "enabled": true },
+  "vars": {
+    "SITE_ORIGIN": "https://sabrinaorlandi.it",
+    "MAILERLITE_GROUP_NEWSLETTER": "REPLACE_WITH_NEWSLETTER_GROUP_ID",
+    "MAILERLITE_GROUP_CHALLENGE": "REPLACE_WITH_CHALLENGE_GROUP_ID",
+    "MAILERLITE_GROUP_MINDFUL_EATING": "REPLACE_WITH_MINDFUL_EATING_GROUP_ID",
+    "MAILERLITE_GROUP_EXPERIENCE_BUFFET": "REPLACE_WITH_EXPERIENCE_BUFFET_GROUP_ID",
+    "MAILERLITE_GROUP_FOOD_STYLIST": "REPLACE_WITH_FOOD_STYLIST_GROUP_ID",
+    "MAILERLITE_GROUP_CUCINA_NATURALE": "REPLACE_WITH_CUCINA_NATURALE_GROUP_ID",
+    "MAILERLITE_INTEREST_FIELD_KEY": "REPLACE_WITH_INTEREST_FIELD_KEY"
+  }
+  // After the first deployment, uncomment this route once the domain is in your Cloudflare zone.
+  // ,"routes": [{ "pattern": "sabrinaorlandi.it", "custom_domain": true }]
+}
