@@ -3,4 +3,27 @@ import Layout from '../../layouts/Layout.astro';
 import RichContent from '../../components/RichContent.astro';
 import data from '../../content-pages/mission-storia.json';
 ---
-<Layout title={data.title} description={data.description} path="/pages/mission-storia"><article class="page"><h1>{data.title}</h1><RichContent html={data.html} /></article></Layout>
+<Layout title={data.title} description={data.description} path="/pages/mission-storia">
+  <article class="page story">
+    <h1>{data.title}</h1>
+    <p class="lead">Sono Sabrina, la mente e il cuore di Vivamente Food. Il cibo per me è condivisione, piacere e un modo per conoscersi meglio.</p>
+    <RichContent html={data.html} />
+  </article>
+</Layout>
+<style>
+  .story{max-width:780px}
+  .lead{max-width:36em;margin:-1rem auto 3.5rem;font-size:clamp(1.2rem,2.5vw,1.5rem);line-height:1.6;text-align:center;color:var(--forest)}
+  .story :global(.rich){max-width:68ch;margin:auto}
+  .story :global(.rich h2){margin-top:4rem}
+  .story :global(.rich h2:has(+ img)){font-size:clamp(1.4rem,3vw,1.8rem);margin-top:3rem}
+  .story :global(.rich > img[alt^="Ritratto"]){width:auto;max-width:min(100%,280px);max-height:340px;object-fit:contain;margin:1.5rem auto 2rem}
+  .story :global(.rich div:has(> img[alt^="Ritratto"]) > img){width:auto;max-width:min(45%,280px);max-height:340px;object-fit:contain}
+  .story :global(.rich hr){border:0;border-top:1px solid var(--gray);margin:3rem 0}
+  .story :global(.rich .collaborator-link){margin-top:-.75rem}
+  .story :global(.rich .social-links){display:flex;align-items:center;gap:.5rem;margin:1.5rem 0 2rem}
+  .story :global(.rich .social-links a){display:inline-flex;align-items:center;justify-content:center;width:48px;height:48px;border:1px solid var(--gray)}
+  .story :global(.rich .social-links a:hover){border-color:var(--green)}
+  .story :global(.rich .social-links img){display:block;width:28px;height:28px;max-width:28px;max-height:28px;object-fit:contain;margin:0}
+  .story :global(.rich > p > img[alt="Logo Vivamente Food Veggie"]){display:block;width:auto;max-width:min(100%,220px);height:auto;margin:3rem auto 0}
+  @media(max-width:600px){.story :global(.rich h2){margin-top:3rem}}
+</style>

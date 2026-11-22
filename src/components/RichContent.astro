@@ -15,4 +15,4 @@ const segments = parts.map(part => {
   return {name,alt};
 });
 ---
-<div class="rich">{segments.map(segment => segment.name ? <Image src={siteImage(segment.name)} alt={segment.alt ?? ''} widths={[320,640,960,1280]} sizes="(max-width: 640px) 100vw, 800px" /> : <Fragment set:html={segment.html} />)}</div>
+<div class="rich">{segments.map(segment => segment.name ? segment.name.endsWith('_50x50.png') ? <Image src={siteImage(segment.name)} alt={segment.alt ?? ''} width={50} /> : <Image src={siteImage(segment.name)} alt={segment.alt ?? ''} widths={[320,640,960,1280]} sizes="(max-width: 640px) 100vw, 800px" /> : <Fragment set:html={segment.html} />)}</div>
