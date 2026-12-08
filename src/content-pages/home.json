@@ -10,11 +10,11 @@
   "introduction": "Il cibo è gioia, gusto e nutrimento per il corpo e per la mente. Scopri come possiamo portarlo nella tua quotidianità o nei momenti da condividere.",
   "cards": [
     {
-      "title": "A tavola con gusto",
-      "body": "Un buffet pensato per la tua occasione, con piatti da condividere e un allestimento curato nei dettagli.",
-      "image": "sabrina_orlandi_vivamentefood_midful_eating_party_box_cene_pranzi_buffet_modena_evento_asporto_casa_tua.jpg",
-      "label": "Experience Buffet",
-      "href": "/pages/experience-buffet",
+      "title": "La Challenge",
+      "body": "Sette giorni per dedicare tempo a te e alla tua consapevolezza a tavola, con un percorso guidato giorno per giorno.",
+      "image": "DSC_7239-2.jpg",
+      "label": "Scopri la challenge",
+      "href": "/pages/cucina-e-consapevolezza-la-challenge",
       "legacy": false
     },
     {

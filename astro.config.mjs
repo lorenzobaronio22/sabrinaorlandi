@@ -6,7 +6,11 @@ export default defineConfig({
   site: 'https://sabrinaorlandi.it',
   output: 'static',
   build: { format: 'file' },
-  integrations: [sitemap()],
+  integrations: [
+    // /pages/experience-buffet resta nel codice ma non è più nel menu: la escludiamo
+    // dalla sitemap così i motori di ricerca non la scoprono finché non viene riattivata.
+    sitemap({ filter: (page) => !page.endsWith('/pages/experience-buffet') }),
+  ],
   fonts: [
     {
       provider: fontProviders.google(),
