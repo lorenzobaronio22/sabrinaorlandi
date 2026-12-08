@@ -4,6 +4,9 @@ import { challenge } from './handlers/challenge';
 import type { Env } from './mailerlite';
 
 const headers={ 'Content-Type':'application/json; charset=utf-8', 'Cache-Control':'no-store', 'X-Content-Type-Options':'nosniff' };
+// Pagine tenute fuori dal sito: restano nel codice, ma non vengono più servite.
+// Per riattivarne una, toglila qui, dal filtro in astro.config.mjs e rimetti il link nel menu.
+const hidden=new Set(['/pages/experience-buffet','/pages/i-miei-buffet']);
 function result(message: string,status: number,html: boolean): Response {
   if (!html) return new Response(JSON.stringify({message}),{status,headers});
   const safe=message.replace(/[&<>"']/g,char=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[char]!));
@@ -12,6 +15,7 @@ function result(message: string,status: number,html: boolean): Response {
 export default {
   async fetch(request: Request,env: Env): Promise<Response> {
     const path=new URL(request.url).pathname;
+    if (hidden.has(path.replace(/\.html$/,'').replace(/\/$/,''))) return new Response('Pagina non disponibile.',{status:404,headers:{'Content-Type':'text/plain; charset=utf-8','Cache-Control':'no-store'}});
     if (!path.startsWith('/api/')) return env.ASSETS.fetch(request);
     if (path!=='/api/newsletter' && path!=='/api/challenge') return result('Pagina non trovata.',404,false);
     if (request.method!=='POST') return new Response(JSON.stringify({message:'Metodo non consentito.'}),{status:405,headers:{...headers,Allow:'POST'}});

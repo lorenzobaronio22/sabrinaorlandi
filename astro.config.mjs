@@ -2,14 +2,16 @@
 import { defineConfig, fontProviders } from 'astro/config';
 import sitemap from '@astrojs/sitemap';
 
+// Pagine volutamente fuori dalla navigazione: restano nel codice ma non entrano nella
+// sitemap, così i motori di ricerca non le scoprono. Per riattivarne una, togli qui il percorso.
+const hiddenPages = new Set(['/pages/experience-buffet', '/pages/i-miei-buffet']);
+
 export default defineConfig({
   site: 'https://sabrinaorlandi.it',
   output: 'static',
   build: { format: 'file' },
   integrations: [
-    // /pages/experience-buffet resta nel codice ma non è più nel menu: la escludiamo
-    // dalla sitemap così i motori di ricerca non la scoprono finché non viene riattivata.
-    sitemap({ filter: (page) => !page.endsWith('/pages/experience-buffet') }),
+    sitemap({ filter: (page) => !hiddenPages.has(new URL(page).pathname.replace(/\/$/, '')) }),
   ],
   fonts: [
     {

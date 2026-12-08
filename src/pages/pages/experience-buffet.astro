@@ -1,11 +1,9 @@
 ---
-// Pagina volutamente NON collegata dal menu o da altre pagine del sito.
-// La pagina resta nel codice perché il servizio Experience Buffet potrebbe
-// tornare attivo in futuro: per ripristinarla basta aggiungere di nuovo il link
-// nel menu (src/components/Header.astro) e/o nelle card di Servizi (src/content-pages/servizi.json).
-// Non eliminarla se non si è sicuri che il servizio sia definitivamente chiuso.
+// Pagina volutamente non linkata (menu e altre pagine): resta nel codice nel caso il
+// servizio torni attivo. Per riattivarla rimetti il link nel menu e togli il percorso
+// da hiddenPages in astro.config.mjs.
 import Layout from '../../layouts/Layout.astro';
 import RichContent from '../../components/RichContent.astro';
 import data from '../../content-pages/experience-buffet.json';
 ---
-<Layout title={data.title} description={data.description} path="/pages/experience-buffet"><article class="page"><h1>{data.title}</h1><RichContent html={data.html} /></article></Layout>
+<Layout title={data.title} description={data.description} path="/pages/experience-buffet" noindex><article class="page"><h1>{data.title}</h1><RichContent html={data.html} /></article></Layout>
