@@ -1,4 +1,4 @@
-export const interests = ['Mindful Eating', 'Experience Buffet', 'Food Stylist', 'Cucina Naturale'] as const;
+export const interests = ['Mindful Eating', 'Food Stylist', 'Cucina Naturale'] as const;
 export type Interest = typeof interests[number];
 export interface Submission { email: string; name: string; surname: string; interest: Interest[]; consent: boolean; website: string }
 

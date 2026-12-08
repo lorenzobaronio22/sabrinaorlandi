@@ -4,7 +4,7 @@ import type { Env } from './mailerlite';
 const fetchMock=vi.fn();
 const env: Env={
  ASSETS:{fetch:vi.fn(async()=>new Response('static'))},MAILERLITE_API_KEY:'test-token',SITE_ORIGIN:'https://sabrinaorlandi.it',
- MAILERLITE_GROUP_NEWSLETTER:'100',MAILERLITE_GROUP_CHALLENGE:'200',MAILERLITE_GROUP_MINDFUL_EATING:'300',MAILERLITE_GROUP_EXPERIENCE_BUFFET:'400',MAILERLITE_GROUP_FOOD_STYLIST:'500',MAILERLITE_GROUP_CUCINA_NATURALE:'600',MAILERLITE_INTEREST_FIELD_KEY:'provenienza_contatto',
+ MAILERLITE_GROUP_NEWSLETTER:'100',MAILERLITE_GROUP_CHALLENGE:'200',MAILERLITE_INTEREST_FIELD_KEY:'interessi',
 };
 const base={email:' User@Example.it ',name:' Mario ',surname:' Rossi ',website:''};
 const newsletter={...base,interest:['Mindful Eating','Food Stylist'],consent:true};
@@ -14,17 +14,18 @@ function send(path='/api/newsletter',body:unknown=newsletter,options:{method?:st
 }
 beforeEach(()=>{vi.stubGlobal('fetch',fetchMock);fetchMock.mockReset().mockResolvedValue(new Response('{}',{status:201}));});
 describe('iscrizione MailerLite',()=>{
- it.each([['newsletter',newsletter,['100','300','500']],['challenge',challenge,['200']]] as const)('invia %s con gruppi e campi corretti',async(kind,body,groups)=>{
+ it.each([['newsletter',newsletter,'100'],['challenge',challenge,'200']] as const)('invia %s con gruppo e campi corretti',async(kind,body,group)=>{
   const response=await send(`/api/${kind}`,body);expect(response.status).toBe(200);
   expect((await response.json() as {message:string}).message).toMatch(/Iscrizione completata/);
   expect(fetchMock).toHaveBeenCalledOnce();
   const [url,init]=fetchMock.mock.calls[0] as [string,RequestInit];
   expect(url).toBe('https://connect.mailerlite.com/api/subscribers');expect(init.method).toBe('POST');
   expect(init.headers).toMatchObject({Authorization:'Bearer test-token','Content-Type':'application/json',Accept:'application/json'});
-  expect(JSON.parse(init.body as string)).toEqual({email:'user@example.it',fields:{name:'Mario',last_name:'Rossi',...(kind==='newsletter'?{provenienza_contatto:'Mindful Eating, Food Stylist'}:{})},groups});
+  expect(JSON.parse(init.body as string)).toEqual({email:'user@example.it',fields:{name:'Mario',last_name:'Rossi',...(kind==='newsletter'?{interessi:'Mindful Eating, Food Stylist'}:{})},groups:[group]});
  });
  it('tratta un iscritto già presente come successo',async()=>{fetchMock.mockResolvedValue(new Response('{}',{status:200}));expect((await send()).status).toBe(200);expect((await (await send()).json() as {message:string}).message).toContain('aggiornata');});
- it('invia tutti gli interessi ai rispettivi gruppi',async()=>{await send('/api/newsletter',{...newsletter,interest:['Mindful Eating','Experience Buffet','Food Stylist','Cucina Naturale']});const body=JSON.parse(fetchMock.mock.calls[0][1].body);expect(body.groups).toEqual(['100','300','400','500','600']);expect(body.fields.provenienza_contatto).toBe('Mindful Eating, Experience Buffet, Food Stylist, Cucina Naturale');});
+ it('scrive tutti gli interessi nel campo senza creare gruppi per interesse',async()=>{await send('/api/newsletter',{...newsletter,interest:['Mindful Eating','Food Stylist','Cucina Naturale']});const body=JSON.parse(fetchMock.mock.calls[0][1].body);expect(body.groups).toEqual(['100']);expect(body.fields.interessi).toBe('Mindful Eating, Food Stylist, Cucina Naturale');});
+ it('non invia il campo interessi quando non ne è selezionato nessuno',async()=>{await send('/api/newsletter',{...newsletter,interest:[]});const body=JSON.parse(fetchMock.mock.calls[0][1].body);expect(body.groups).toEqual(['100']);expect(body.fields).toEqual({name:'Mario',last_name:'Rossi'});});
  it.each([400,401,422,429,500,503])('maschera l’errore upstream %i',async(status)=>{fetchMock.mockResolvedValue(new Response('API_KEY or internal stack',{status}));const response=await send();expect(response.status).toBe(502);expect(JSON.stringify(await response.json())).not.toMatch(/API_KEY|stack/);});
  it('maschera gli errori di rete',async()=>{fetchMock.mockRejectedValue(new Error('secret-key!'));const response=await send();expect(response.status).toBe(502);expect(JSON.stringify(await response.json())).not.toContain('secret-key');});
 });

@@ -1,2 +1,6 @@
 # Copy to .dev.vars for local Wrangler development; never commit the real key.
 MAILERLITE_API_KEY=REPLACE_WITH_MAILERLITE_API_KEY
+
+# Local only: overrides SITE_ORIGIN from wrangler.jsonc when running `wrangler dev`.
+# Must match exactly the origin shown by `npx wrangler dev` (scheme, host, port, no trailing slash).
+SITE_ORIGIN="http://localhost:8787"
