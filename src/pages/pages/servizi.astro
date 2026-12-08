@@ -4,5 +4,5 @@ import { Image } from 'astro:assets';
 import { siteImage } from '../../assets/site';
 import data from '../../content-pages/servizi.json';
 ---
-<Layout title={data.title} description={data.description} path="/pages/servizi"><article class="page wide"><h1>{data.title}</h1><div class="cards">{data.cards.map(card => <section class="card"><Image src={siteImage(card.image)} alt={card.title} widths={[320,640,960]} sizes="(max-width: 700px) 100vw, 33vw" /><div class="card-body"><h2>{card.title}</h2>{card.body && <p>{card.body}</p>}<a class="cta" href={card.href}>{card.href === '/products/dispensa-perfetta' ? 'Scopri' : card.label}</a></div></section>)}</div></article></Layout>
+<Layout title={data.title} description={data.description} path="/pages/servizi"><article class="page wide"><h1>{data.title}</h1><div class="cards">{data.cards.map(card => <section class="card"><Image src={siteImage(card.image)} alt={card.title} widths={[320,640,960]} sizes="(max-width: 700px) 100vw, 33vw" /><div class="card-body"><h2>{card.title}</h2>{card.body && <p>{card.body}</p>}<a class="cta" href={card.href}>{card.label}</a></div></section>)}</div></article></Layout>
 <style>.wide{max-width:1200px}</style>
