@@ -4,7 +4,7 @@ import type { Env } from './mailerlite';
 const fetchMock=vi.fn();
 const env: Env={
  ASSETS:{fetch:vi.fn(async()=>new Response('static'))},MAILERLITE_API_KEY:'test-token',SITE_ORIGIN:'https://sabrinaorlandi.it',
- MAILERLITE_GROUP_NEWSLETTER:'100',MAILERLITE_GROUP_CHALLENGE:'200',MAILERLITE_INTEREST_FIELD_KEY:'interessi',
+ MAILERLITE_GROUP_NEWSLETTER:'100',MAILERLITE_GROUP_CHALLENGE:'200',MAILERLITE_INTEREST_FIELD_KEY:'provenienza_contatto',
 };
 const base={email:' User@Example.it ',name:' Mario ',surname:' Rossi ',website:''};
 const newsletter={...base,interest:['Mindful Eating','Food Stylist'],consent:true};
@@ -21,10 +21,10 @@ describe('iscrizione MailerLite',()=>{
   const [url,init]=fetchMock.mock.calls[0] as [string,RequestInit];
   expect(url).toBe('https://connect.mailerlite.com/api/subscribers');expect(init.method).toBe('POST');
   expect(init.headers).toMatchObject({Authorization:'Bearer test-token','Content-Type':'application/json',Accept:'application/json'});
-  expect(JSON.parse(init.body as string)).toEqual({email:'user@example.it',fields:{name:'Mario',last_name:'Rossi',...(kind==='newsletter'?{interessi:'Mindful Eating, Food Stylist'}:{})},groups:[group]});
+  expect(JSON.parse(init.body as string)).toEqual({email:'user@example.it',fields:{name:'Mario',last_name:'Rossi',...(kind==='newsletter'?{provenienza_contatto:'Mindful Eating, Food Stylist'}:{})},groups:[group]});
  });
  it('tratta un iscritto già presente come successo',async()=>{fetchMock.mockResolvedValue(new Response('{}',{status:200}));expect((await send()).status).toBe(200);expect((await (await send()).json() as {message:string}).message).toContain('aggiornata');});
- it('scrive tutti gli interessi nel campo senza creare gruppi per interesse',async()=>{await send('/api/newsletter',{...newsletter,interest:['Mindful Eating','Food Stylist','Cucina Naturale']});const body=JSON.parse(fetchMock.mock.calls[0][1].body);expect(body.groups).toEqual(['100']);expect(body.fields.interessi).toBe('Mindful Eating, Food Stylist, Cucina Naturale');});
+ it('scrive tutti gli interessi nel campo senza creare gruppi per interesse',async()=>{await send('/api/newsletter',{...newsletter,interest:['Mindful Eating','Food Stylist','Cucina Naturale']});const body=JSON.parse(fetchMock.mock.calls[0][1].body);expect(body.groups).toEqual(['100']);expect(body.fields.provenienza_contatto).toBe('Mindful Eating, Food Stylist, Cucina Naturale');});
  it('non invia il campo interessi quando non ne è selezionato nessuno',async()=>{await send('/api/newsletter',{...newsletter,interest:[]});const body=JSON.parse(fetchMock.mock.calls[0][1].body);expect(body.groups).toEqual(['100']);expect(body.fields).toEqual({name:'Mario',last_name:'Rossi'});});
  it.each([400,401,422,429,500,503])('maschera l’errore upstream %i',async(status)=>{fetchMock.mockResolvedValue(new Response('API_KEY or internal stack',{status}));const response=await send();expect(response.status).toBe(502);expect(JSON.stringify(await response.json())).not.toMatch(/API_KEY|stack/);});
  it('maschera gli errori di rete',async()=>{fetchMock.mockRejectedValue(new Error('secret-key!'));const response=await send();expect(response.status).toBe(502);expect(JSON.stringify(await response.json())).not.toContain('secret-key');});
