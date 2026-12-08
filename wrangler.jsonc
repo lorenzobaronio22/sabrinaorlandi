@@ -14,5 +14,8 @@
     "MAILERLITE_INTEREST_FIELD_KEY": "provenienza_contatto"
   }
   // After the first deployment, uncomment this route once the domain is in your Cloudflare zone.
-  // ,"routes": [{ "pattern": "sabrinaorlandi.it", "custom_domain": true }]
+  ,"routes": [
+    { "pattern": "sabrinaorlandi.it", "custom_domain": true },
+    { "pattern": "www.sabrinaorlandi.it", "custom_domain": true }
+  ]
 }
